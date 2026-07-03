@@ -1,0 +1,9 @@
+Coloque aqui os vídeos reais da VaporClean com estes nomes:
+video-01.mp4
+video-02.mp4
+video-03.mp4
+video-04.mp4
+video-05.mp4
+video-06.mp4
+
+Os campos já estão prontos no HTML. Se o vídeo não existir, aparecerá a imagem de capa do campo.
