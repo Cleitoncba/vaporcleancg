@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VaporClean Higienização | Limpeza de Ar-Condicionado em Campo Grande-MS</title>
+  <meta
+    name="description"
+    content="Limpeza e higienização de ar-condicionado em Campo Grande-MS. Atendimento residencial e comercial com aplicação a vapor, cuidado técnico e agendamento pelo WhatsApp."
+  />
+
+  <style>
+    :root {
+      --azul: #0877b9;
+      --azul-escuro: #052f4a;
+      --verde: #23a85a;
+      --verde-2: #14b87b;
+      --gelo: #f4fbff;
+      --texto: #113449;
+      --muted: #5f7f90;
+      --linha: rgba(8, 119, 185, 0.14);
+      --sombra: 0 24px 70px rgba(5, 55, 87, 0.16);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 8% 6%, rgba(35, 168, 90, 0.16), transparent 24rem),
+        radial-gradient(circle at 95% 12%, rgba(8, 119, 185, 0.16), transparent 26rem),
+        linear-gradient(180deg, #ffffff 0%, #f4fbff 48%, #ffffff 100%);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .nav-shell {
+      pointer-events: auto;
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 18px 55px rgba(4, 54, 83, 0.12);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+    }
+
+    .brand img {
+      width: 112px;
+      height: 52px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 16px;
+    }
+
+    .brand strong {
+      display: block;
+      color: var(--azul-escuro);
+      font-size: 15px;
+      line-height: 1.1;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 10px 13px;
+      border-radius: 999px;
+      color: #31586c;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: rgba(8, 119, 185, 0.09);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 950;
+      line-height: 1;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #ffffff !important;
+      background: linear-gradient(135deg, var(--azul), var(--verde));
+      box-shadow: 0 18px 45px rgba(8, 119, 185, 0.28);
+    }
+
+    .btn-soft {
+      color: var(--azul-escuro);
+      background: rgba(8, 119, 185, 0.08);
+      border: 1px solid var(--linha);
+    }
+
+    .mobile-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--azul);
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 138px 0 84px;
+      overflow: hidden;
+      background-image: url("assets/banner-tecnico-limpando-ar.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.91) 43%, rgba(255, 255, 255, 0.70) 70%, rgba(255, 255, 255, 0.50) 100%),
+        radial-gradient(circle at 78% 18%, rgba(35, 168, 90, 0.24), transparent 27rem);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--linha);
+      color: var(--azul-escuro);
+      font-weight: 900;
+      box-shadow: 0 12px 38px rgba(5, 55, 87, 0.08);
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--verde);
+      box-shadow: 0 0 0 8px rgba(36, 168, 90, 0.12);
+    }
+
+    h1 {
+      margin-top: 24px;
+      max-width: 760px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.91;
+      letter-spacing: -0.07em;
+      color: var(--azul-escuro);
+    }
+
+    h1 span {
+      color: var(--azul);
+    }
+
+    .lead {
+      max-width: 670px;
+      margin: 24px 0 28px;
+      color: #486b7e;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 660px;
+      margin-top: 28px;
+    }
+
+    .trust-item {
+      padding: 15px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid var(--linha);
+      box-shadow: 0 12px 35px rgba(5, 55, 87, 0.07);
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--azul-escuro);
+      font-size: 20px;
+    }
+
+    .trust-item small {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .video-stage {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .device {
+      position: absolute;
+      overflow: hidden;
+      background: #0a3045;
+      border: 10px solid #ffffff;
+      box-shadow: var(--sombra);
+      isolation: isolate;
+    }
+
+    .device video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.84;
+    }
+
+    .device::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 25%, rgba(3, 30, 46, 0.55));
+    }
+
+    .caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .caption b {
+      display: block;
+      font-size: 20px;
+    }
+
+    .caption small {
+      opacity: 0.84;
+    }
+
+    .device-main {
+      top: 38px;
+      right: 0;
+      width: 70%;
+      height: 465px;
+      border-radius: 44px;
+      transform: rotate(2deg);
+    }
+
+    .device-side {
+      left: 0;
+      bottom: 30px;
+      width: 38%;
+      height: 292px;
+      border-radius: 34px;
+      transform: rotate(-5deg);
+    }
+
+    .float-card {
+      position: absolute;
+      z-index: 4;
+      display: grid;
+      gap: 8px;
+      padding: 17px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 20px 50px rgba(5, 55, 87, 0.15);
+      backdrop-filter: blur(18px);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .float-card.one {
+      left: 44px;
+      top: 40px;
+    }
+
+    .float-card.two {
+      right: 28px;
+      bottom: 52px;
+    }
+
+    .float-card b {
+      color: var(--azul-escuro);
+    }
+
+    .float-card span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .kicker {
+      color: var(--verde);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      max-width: 820px;
+    }
+
+    h2 {
+      margin-top: 12px;
+      color: var(--azul-escuro);
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .section-title p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .diagnostic {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 26px;
+      align-items: stretch;
+      padding: 24px;
+      border-radius: 36px;
+      background: #ffffff;
+      border: 1px solid var(--linha);
+      box-shadow: var(--sombra);
+    }
+
+    .meter {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #eaf9ff, #ffffff);
+    }
+
+    .meter::before {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(36, 168, 90, 0.14);
+    }
+
+    .meter h3 {
+      position: relative;
+      margin-top: 10px;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .meter p {
+      position: relative;
+      margin-top: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .meter-line {
+      position: relative;
+      height: 12px;
+      margin-top: 50px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(8, 119, 185, 0.12);
+    }
+
+    .meter-line span {
+      display: block;
+      width: 18%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--verde), var(--azul));
+    }
+
+    .quiz {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      background: #fbfeff;
+      border: 1px solid var(--linha);
+    }
+
+    .question span {
+      font-weight: 850;
+    }
+
+    .switch {
+      flex: 0 0 auto;
+      width: 54px;
+      height: 31px;
+      padding: 4px;
+      border: 0;
+      border-radius: 999px;
+      background: #d9e9ef;
+      cursor: pointer;
+    }
+
+    .switch i {
+      display: block;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition: 0.2s;
+    }
+
+    .switch.active {
+      background: var(--verde);
+    }
+
+    .switch.active i {
+      transform: translateX(23px);
+    }
+
+    .result {
+      padding: 18px;
+      border-radius: 22px;
+      color: var(--azul-escuro);
+      font-weight: 850;
+      line-height: 1.45;
+      background: linear-gradient(135deg, rgba(8, 119, 185, 0.1), rgba(36, 168, 90, 0.1));
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .service {
+      position: relative;
+      min-height: 250px;
+      overflow: hidden;
+      border-radius: 28px;
+      background: #ffffff;
+      border: 1px solid var(--linha);
+      box-shadow: 0 18px 50px rgba(5, 55, 87, 0.08);
+    }
+
+    .service-media {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .service-content {
+      padding: 22px;
+    }
+
+    .service h3 {
+      color: var(--azul-escuro);
+      font-size: 21px;
+    }
+
+    .service p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .gallery-intro {
+      max-width: 760px;
+      margin-top: 42px;
+    }
+
+    .gallery-intro h3 {
+      margin-top: 12px;
+      color: var(--azul-escuro);
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.05;
+    }
+
+    .gallery-intro p {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .video-wall {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .video-tile {
+      position: relative;
+      min-height: 246px;
+      overflow: hidden;
+      border-radius: 32px;
+      background: #0a3045;
+      box-shadow: var(--sombra);
+    }
+
+    .video-tile video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+    }
+
+    .video-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 32, 50, 0.76));
+    }
+
+    .video-label {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .video-label b {
+      display: block;
+      font-size: 22px;
+    }
+
+    .video-label span {
+      display: block;
+      margin-top: 6px;
+      line-height: 1.45;
+      opacity: 0.9;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .blueprint {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      padding: 26px;
+      border-radius: 36px;
+      color: #ffffff;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(145deg, #06395d, #0477a9 58%, #18a665);
+      background-size: 34px 34px, 34px 34px, auto;
+      box-shadow: var(--sombra);
+    }
+
+    .blueprint .big {
+      font-size: clamp(40px, 8vw, 86px);
+      line-height: 0.9;
+      font-weight: 950;
+      letter-spacing: -0.07em;
+    }
+
+    .blueprint p {
+      max-width: 420px;
+      margin-top: 18px;
+      line-height: 1.65;
+      opacity: 0.86;
+    }
+
+    .airflow {
+      position: absolute;
+      right: -35px;
+      bottom: 25px;
+      width: 330px;
+      height: 220px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      transform: rotate(-12deg);
+    }
+
+    .airflow::before,
+    .airflow::after {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: inherit;
+    }
+
+    .airflow::after {
+      inset: 62px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--linha);
+      box-shadow: 0 14px 40px rgba(5, 55, 87, 0.07);
+      counter-increment: step;
+    }
+
+    .step::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: var(--azul);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 950;
+    }
+
+    .step h3 {
+      color: var(--azul-escuro);
+      font-size: 20px;
+    }
+
+    .step p {
+      margin-top: 7px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .cta {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+      padding: 44px;
+      border-radius: 40px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #06395d, #0877b9 48%, #23a85a);
+      box-shadow: var(--sombra);
+    }
+
+    .cta h2 {
+      color: #ffffff;
+    }
+
+    .cta p {
+      max-width: 760px;
+      margin-top: 14px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .cta .btn {
+      background: #ffffff;
+      color: var(--azul-escuro);
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    details {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid var(--linha);
+      box-shadow: 0 10px 30px rgba(5, 55, 87, 0.06);
+    }
+
+    summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--azul-escuro);
+      font-weight: 900;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--verde);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "–";
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    footer {
+      padding: 42px 0;
+      background: var(--azul-escuro);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-brand img {
+      width: 116px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 850;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: 0.2s;
+    }
+
+    .social a:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .social svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 24px;
+      bottom: 18px;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      box-shadow: 0 18px 45px rgba(37, 211, 102, 0.38);
+      transition: 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: #ffffff;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: 0.7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .diagnostic,
+      .process,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 122px;
+      }
+
+      .video-stage {
+        min-height: 560px;
+      }
+
+      .services-grid,
+      .video-wall {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta {
+        padding: 34px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        top: 10px;
+      }
+
+      .nav-shell {
+        align-items: flex-start;
+        border-radius: 26px;
+      }
+
+      .brand img {
+        width: 96px;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .mobile-btn {
+        display: grid;
+        place-items: center;
+        margin-top: 4px;
+      }
+
+      .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 82px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        border-radius: 24px;
+        background: #ffffff;
+        box-shadow: var(--sombra);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a,
+      .nav-links .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 118px 0 58px;
+        background-position: 62% center;
+      }
+
+      .hero::before {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.92) 52%, rgba(255, 255, 255, 0.76) 100%);
+      }
+
+      h1 {
+        font-size: clamp(40px, 13vw, 58px);
+      }
+
+      .trust-strip,
+      .services-grid,
+      .video-wall {
+        grid-template-columns: 1fr;
+      }
+
+      .video-stage {
+        min-height: 515px;
+      }
+
+      .device-main {
+        top: 40px;
+        width: 88%;
+        height: 380px;
+      }
+
+      .device-side {
+        bottom: -20px;
+        width: 54%;
+        height: 220px;
+      }
+
+      .float-card.one {
+        left: 10px;
+        top: 10px;
+      }
+
+      .float-card.two {
+        right: 2px;
+        bottom: -65px;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .question {
+        align-items: flex-start;
+      }
+
+      .footer-grid {
+        align-items: flex-start;
+      }
+
+      .whatsapp-float {
+        right: 24px;
+        bottom: 18px;
+        width: 54px;
+        height: 54px;
+      }
+
+      .whatsapp-float svg {
+        width: 27px;
+        height: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    COMO EDITAR:
+    1. O WhatsApp real já está aplicado: 5567984116275.
+    2. Troque os vídeos da pasta videos mantendo os nomes: video-01.mp4 até video-06.mp4.
+    3. As imagens ficam na pasta assets para facilitar edição no Notepad, VS Code ou qualquer editor.
+  -->
+
+  <header class="topbar">
+    <div class="nav-shell">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">
+        <img src="assets/logo-vaporclean.png" alt="Logo VaporClean" />
+        <span>
+          <strong>VaporClean</strong>
+          <small>Higienização</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#diagnostico">Sinais</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#processo">Processo</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/5567984116275?text=Olá!%20Quero%20agendar%20uma%20higienização%20de%20ar-condicionado%20com%20a%20VaporClean."
+          target="_blank"
+          rel="noopener"
+        >
+          Agendar pelo WhatsApp
+        </a>
+      </nav>
+
+      <button class="mobile-btn" id="mobileBtn" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+       <!-- <div class="eyebrow">
+          <span class="pulse"></span>
+          Campo Grande-MS • limpeza e higienização de ar-condicionado
+        </div> -->
+
+        <h1>
+          Ar mais limpo para sua casa, empresa ou consultório.
+        </h1>
+
+        <p class="lead">
+          A VaporClean remove sujeira acumulada, mau cheiro e impurezas do ar-condicionado com atendimento técnico, aplicação com vapor e cuidado para deixar o ambiente mais confortável no dia a dia.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/5567984116275?text=Olá!%20Quero%20um%20orçamento%20para%20limpeza%20e%20higienização%20de%20ar-condicionado."
+            target="_blank"
+            rel="noopener"
+          >
+            Solicitar orçamento
+          </a>
+          <a class="btn btn-soft" href="#videos">Ver o serviço em vídeo</a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>❄️</strong>
+            <small>Limpeza interna do aparelho</small>
+          </div>
+          <div class="trust-item">
+            <strong>🌫️</strong>
+            <small>Higienização com aplicação a vapor</small>
+          </div>
+          <div class="trust-item">
+            <strong>🏠</strong>
+            <small>Atendimento residencial e comercial</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-stage reveal">
+        <div class="float-card one">
+          <b>Seu aparelho também acumula sujeira</b>
+          <span>Poeira, umidade e impurezas ficam escondidas.</span>
+        </div>
+
+        <div class="device device-main">
+          <video src="videos/video-hero.mp4" poster="assets/banner-tecnico-limpando-ar.png" autoplay muted loop playsinline></video>
+          <div class="caption">
+            <!--<b>Higienização em ação</b>
+            <small>Use aqui um vídeo forte do processo da VaporClean.</small>-->
+          </div>
+        </div>
+
+        <div class="device device-side">
+          <video src="videos/video-lavagem.mp4" poster="assets/foto-aplicacao-vapor.png" autoplay muted loop playsinline></video>
+          <div class="caption">
+            <!--<b>Cuidado nos detalhes</b>
+            <small>Mostre a limpeza interna do equipamento.</small> -->
+          </div>
+        </div>
+
+        <div class="float-card two">
+          <b>Resultado perceptível</b>
+          <span>Menos odor, mais conforto e sensação de ar renovado.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="diagnostico">
+    <div class="container diagnostic reveal">
+      <div class="meter">
+        <span class="kicker">Diagnóstico rápido</span>
+        <h3>Seu ar-condicionado está pedindo limpeza?</h3>
+        <p>
+          Alguns sinais mostram que o aparelho pode estar acumulando sujeira por dentro. Marque o que você percebe no ambiente.
+        </p>
+        <div class="meter-line"><span id="meterFill"></span></div>
+        <p id="meterText"><strong>Nível de atenção:</strong> baixo.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="question">
+          <span>Cheiro ruim ao ligar o ar-condicionado</span>
+          <button class="switch" aria-label="Marcar sinal"><i></i></button>
+        </div>
+        <div class="question">
+          <span>Poeira, espirros ou sensação de ar pesado</span>
+          <button class="switch" aria-label="Marcar sinal"><i></i></button>
+        </div>
+        <div class="question">
+          <span>Demora para gelar ou queda de desempenho</span>
+          <button class="switch" aria-label="Marcar sinal"><i></i></button>
+        </div>
+        <div class="question">
+          <span>Muito tempo sem higienização preventiva</span>
+          <button class="switch" aria-label="Marcar sinal"><i></i></button>
+        </div>
+
+        <div class="result" id="quizResult">
+          Marque os sinais acima para ver a recomendação de higienização.
+        </div>
+
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/5567984116275?text=Olá!%20Meu%20ar-condicionado%20apresenta%20sinais%20de%20sujeira%20e%20quero%20agendar%20uma%20higienização."
+          target="_blank"
+          rel="noopener"
+        >
+          Falar com a VaporClean
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="kicker">Serviços VaporClean</span>
+        <h2>Higienização para quem quer ar limpo sem bagunça.</h2>
+        <p>
+          Atendimento para residências, escritórios, clínicas, lojas e ambientes climatizados em Campo Grande-MS, com proteção do local, cuidado com o equipamento e finalização organizada.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service reveal">
+          <img class="service-media" src="assets/foto-limpeza-higienizacao.png" alt="Técnico higienizando ar-condicionado" />
+          <div class="service-content">
+            <h3>Limpeza interna do aparelho</h3>
+            <p>
+              Remoção de sujeira, poeira e resíduos acumulados em áreas internas que não aparecem na limpeza comum.
+            </p>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <img class="service-media" src="assets/foto-aplicacao-vapor.png" alt="Aplicação de vapor no ar-condicionado" />
+          <div class="service-content">
+            <h3>Aplicação com vapor</h3>
+            <p>
+              Processo voltado para alcançar áreas difíceis do equipamento e reforçar a higienização das partes internas.
+            </p>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <img class="service-media" src="assets/foto-atendimento-comercial.png" alt="Técnico atendendo ambiente comercial" />
+          <div class="service-content">
+            <h3>Residencial e comercial</h3>
+            <p>
+              Atendimento para casas, apartamentos, escritórios, recepções, salas comerciais e ambientes de atendimento ao público.
+            </p>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <img class="service-media" src="assets/foto-conforto-ar-limpo.png" alt="Ambiente limpo e climatizado" />
+          <div class="service-content">
+            <h3>Mais conforto no ambiente</h3>
+            <p>
+              Ajuda a reduzir mau cheiro, sensação de ar pesado e incômodos causados por sujeira acumulada no aparelho.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="gallery-intro reveal" id="videos">
+        <span class="kicker">Vídeos do serviço</span>
+        <h3>6 espaços prontos para mostrar a limpeza na prática.</h3>
+        <p>
+          A landing page foi preparada para usar vídeos reais da VaporClean em pontos estratégicos, mostrando o antes, o processo e o resultado final.
+        </p>
+      </div>
+
+      <div class="video-wall reveal">
+        <div class="video-tile">
+          <video src="videos/video-01.mp4" poster="assets/foto-limpeza-higienizacao.png" autoplay muted loop playsinline></video>
+          <div class="video-label">
+            <b>Abertura e preparação</b>
+            <span>Mostre o início do atendimento e a proteção do equipamento.</span>
+          </div>
+        </div>
+
+        <div class="video-tile">
+          <video src="videos/video-02.mp4" poster="assets/foto-aplicacao-vapor.png" autoplay muted loop playsinline></video>
+          <div class="video-label">
+            <b>Aplicação com vapor</b>
+            <span>Use aqui um vídeo do processo de higienização interna.</span>
+          </div>
+        </div>
+
+        <div class="video-tile">
+          <video src="videos/video-03.mp4" poster="assets/foto-atendimento-comercial.png" autoplay muted loop playsinline></video>
+          <div class="video-label">
+            <b>Atendimento no local</b>
+            <span>Vídeo do técnico executando o serviço no ambiente do cliente.</span>
+          </div>
+        </div>
+
+        <div class="video-tile">
+          <video src="videos/video-04.mp4" poster="assets/foto-limpeza-higienizacao.png" autoplay muted loop playsinline></video>
+          <div class="video-label">
+            <b>Desmontagem e detalhes</b>
+            <span>Espaço ideal para mostrar partes internas do aparelho.</span>
+          </div>
+        </div>
+
+        <div class="video-tile">
+          <video src="videos/video-05.mp4" poster="assets/foto-aplicacao-vapor.png" autoplay muted loop playsinline></video>
+          <div class="video-label">
+            <b>Limpeza técnica</b>
+            <span>Mostre a retirada de sujeira e o cuidado com o aparelho.</span>
+          </div>
+        </div>
+
+        <div class="video-tile">
+          <video src="videos/video-06.mp4" poster="assets/foto-conforto-ar-limpo.png" autoplay muted loop playsinline></video>
+          <div class="video-label">
+            <b>Resultado final</b>
+            <span>Use este campo para o vídeo do aparelho limpo e finalizado.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo">
+    <div class="container process">
+      <div class="blueprint reveal">
+        <div class="big">Cuidar do ar é cuidar de quem está no ambiente.</div>
+        <p>
+          Em Campo Grande, o ar-condicionado trabalha muitas horas por dia. A higienização ajuda o aparelho a funcionar melhor e deixa o ambiente mais agradável para família, clientes e equipe.
+        </p>
+        <div class="airflow"></div>
+      </div>
+
+      <div class="steps reveal">
+        <div class="section-title">
+          <span class="kicker">Como funciona</span>
+          <h2>Agendamento simples e atendimento organizado.</h2>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Orçamento pelo WhatsApp</h3>
+            <p>
+              Você informa o bairro, quantidade de aparelhos e tipo de ambiente para receber a orientação inicial.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Preparação do local</h3>
+            <p>
+              Antes da higienização, o equipamento e o espaço são preparados para um serviço mais limpo e organizado.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Higienização técnica</h3>
+            <p>
+              O atendimento é feito com cuidado nas partes internas, aplicação adequada e atenção aos detalhes do aparelho.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Teste e orientação final</h3>
+            <p>
+              Ao finalizar, o aparelho é conferido e você recebe orientações para manter o ar-condicionado em melhores condições.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container cta reveal">
+      <div>
+        <span class="kicker">Agende sua higienização</span>
+        <h2>Seu ar-condicionado merece uma limpeza de verdade.</h2>
+        <p>
+          Chame a VaporClean no WhatsApp, informe a quantidade de aparelhos e receba orientação para agendar o atendimento em Campo Grande-MS.
+        </p>
+      </div>
+
+      <a
+        class="btn"
+        href="https://wa.me/5567984116275?text=Olá!%20Quero%20agendar%20a%20higienização%20do%20meu%20ar-condicionado%20com%20a%20VaporClean."
+        target="_blank"
+        rel="noopener"
+      >
+        Agendar limpeza
+      </a>
+    </div>
+  </section>
+
+  <section id="duvidas">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="kicker">Dúvidas frequentes</span>
+        <h2>Antes de agendar, veja as principais respostas.</h2>
+        <p>
+          A higienização preventiva ajuda a manter o aparelho em melhores condições e melhora a sensação de limpeza no ambiente.
+        </p>
+      </div>
+
+      <div class="faq-grid reveal">
+        <details open>
+          <summary>De quanto em quanto tempo devo higienizar o ar-condicionado?</summary>
+          <p>
+            Depende da frequência de uso e do ambiente. Locais com uso diário, poeira, pets, crianças, pessoas alérgicas ou atendimento ao público costumam exigir mais atenção preventiva.
+          </p>
+        </details>
+
+        <details>
+          <summary>A limpeza ajuda com mau cheiro?</summary>
+          <p>
+            Sim. O mau cheiro pode estar relacionado a sujeira, umidade e impurezas acumuladas dentro do aparelho.
+          </p>
+        </details>
+
+        <details>
+          <summary>Precisa retirar o ar-condicionado da parede?</summary>
+          <p>
+            Na maioria dos atendimentos, o serviço é feito no local. A avaliação depende do estado do aparelho, modelo e necessidade do serviço.
+          </p>
+        </details>
+
+        <details>
+          <summary>A VaporClean atende empresas?</summary>
+          <p>
+            Sim. A VaporClean atende residências, escritórios, clínicas, lojas, consultórios e outros ambientes climatizados em Campo Grande-MS.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-vaporclean.png" alt="Logo VaporClean" />
+        <div>
+          <strong>VaporClean Higienização</strong><br />
+          <span>Limpeza e higienização de ar-condicionado em Campo Grande-MS.</span>
+        </div>
+      </div>
+
+      <div class="social">
+        <a href="https://www.instagram.com/vaporclean.cg/" target="_blank" rel="noopener" aria-label="Instagram VaporClean">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5A3.95 3.95 0 0 0 7.75 20.2h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.95 1.55a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7ZM12 6.85A5.15 5.15 0 1 1 6.85 12 5.16 5.16 0 0 1 12 6.85Zm0 1.8A3.35 3.35 0 1 0 15.35 12 3.35 3.35 0 0 0 12 8.65Z" />
+          </svg>
+          Instagram
+        </a>
+
+        <a href="https://www.facebook.com/people/VaporCleanCG/61577667734624/" target="_blank" rel="noopener" aria-label="Facebook VaporClean">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.72 22v-8.19h2.77l.42-3.2h-3.19V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14A22.6 22.6 0 0 0 14.54 4c-2.46 0-4.14 1.5-4.14 4.24v2.37H7.62v3.2h2.78V22h3.32Z" />
+          </svg>
+          Facebook
+        </a>
+
+        <a href="https://wa.me/5567984116275" target="_blank" rel="noopener" aria-label="WhatsApp VaporClean">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.52 0 .19 5.33.19 11.88c0 2.09.55 4.13 1.58 5.92L0 24l6.39-1.68a11.9 11.9 0 0 0 5.68 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.16-3.44-8.4ZM12.08 21.7h-.01a9.82 9.82 0 0 1-5-1.37l-.36-.21-3.79 1 1.01-3.7-.24-.38a9.8 9.8 0 0 1-1.5-5.17C2.19 6.48 6.67 2 12.08 2c2.62 0 5.08 1.02 6.93 2.87a9.72 9.72 0 0 1 2.86 6.92c0 5.41-4.39 9.91-9.79 9.91Zm5.43-7.39c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.29-.77.97-.95 1.16-.17.2-.35.22-.65.08-.3-.15-1.28-.47-2.44-1.5-.9-.8-1.51-1.78-1.68-2.08-.18-.29-.02-.45.13-.6.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.52-.08-.15-.67-1.62-.91-2.22-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.08-.8.38-.27.29-1.04 1.02-1.04 2.48 0 1.45 1.07 2.86 1.22 3.06.15.2 2.09 3.19 5.07 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/5567984116275?text=Olá!%20Quero%20falar%20com%20a%20VaporClean%20sobre%20higienização%20de%20ar-condicionado."
+    target="_blank"
+    rel="noopener"
+    aria-label="Falar no WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.52 0 .19 5.33.19 11.88c0 2.09.55 4.13 1.58 5.92L0 24l6.39-1.68a11.9 11.9 0 0 0 5.68 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.16-3.44-8.4ZM12.08 21.7h-.01a9.82 9.82 0 0 1-5-1.37l-.36-.21-3.79 1 1.01-3.7-.24-.38a9.8 9.8 0 0 1-1.5-5.17C2.19 6.48 6.67 2 12.08 2c2.62 0 5.08 1.02 6.93 2.87a9.72 9.72 0 0 1 2.86 6.92c0 5.41-4.39 9.91-9.79 9.91Zm5.43-7.39c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.29-.77.97-.95 1.16-.17.2-.35.22-.65.08-.3-.15-1.28-.47-2.44-1.5-.9-.8-1.51-1.78-1.68-2.08-.18-.29-.02-.45.13-.6.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.52-.08-.15-.67-1.62-.91-2.22-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.08-.8.38-.27.29-1.04 1.02-1.04 2.48 0 1.45 1.07 2.86 1.22 3.06.15.2 2.09 3.19 5.07 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  </a>
+
+  <script>
+    const mobileBtn = document.getElementById("mobileBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    mobileBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+    const switches = document.querySelectorAll(".switch");
+    const result = document.getElementById("quizResult");
+    const meterFill = document.getElementById("meterFill");
+    const meterText = document.getElementById("meterText");
+
+    function updateQuiz() {
+      const score = [...switches].filter((button) => button.classList.contains("active")).length;
+      const widths = [18, 38, 62, 82, 100];
+      meterFill.style.width = `${widths[score]}%`;
+
+      if (score === 0) {
+        result.textContent = "Sem sinais marcados. Mesmo assim, a limpeza preventiva ajuda a manter o aparelho em melhores condições.";
+        meterText.innerHTML = "<strong>Nível de atenção:</strong> baixo.";
+      } else if (score <= 2) {
+        result.textContent = "Atenção: já existem sinais de que uma higienização preventiva pode melhorar o conforto e a sensação de limpeza no ambiente.";
+        meterText.innerHTML = "<strong>Nível de atenção:</strong> moderado.";
+      } else {
+        result.textContent = "Recomendação: fale com a VaporClean para avaliar o aparelho e agendar a higienização.";
+        meterText.innerHTML = "<strong>Nível de atenção:</strong> alto.";
+      }
+    }
+
+    switches.forEach((button) => {
+      button.addEventListener("click", () => {
+        button.classList.toggle("active");
+        updateQuiz();
+      });
+    });
+
+    updateQuiz();
+  </script>
+</body>
+</html>
